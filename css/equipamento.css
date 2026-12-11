@@ -1,0 +1,4 @@
+/* EQUIPAMENTO – só o que é diferente nesta página (o resto está no equora.css) */
+
+.etiqueta { background: #e1ebf4; color: #2a4a66; }                /* etiquetas azuis */
+.detalhe-info h2 { border-color: #2a4a66; }                       /* risca azul ao lado do nome */

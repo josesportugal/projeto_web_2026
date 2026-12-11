@@ -1,51 +1,44 @@
-/* ==========================================================
-   CONTACTOS: validação do formulário e envio simulado
-   ========================================================== */
+/* CONTACTOS – envia a mensagem para o servidor (back-end/php/contacto.php) sem recarregar a página.
+   A validação dos campos é feita pelo HTML (required, minlength, type="email"…):
+   se algum campo estiver mal, o browser mostra o aviso e o "submit" nem acontece.
+   O servidor volta a verificar tudo antes de guardar. */
 
 const formContacto = document.getElementById("form-contacto");
+const caixaMensagem = document.getElementById("mensagem");
+const botaoEnviar = document.getElementById("botao-enviar");
+const erroEnvio = document.getElementById("erro-envio");
 
-function erroContacto(campo, mensagem) {
-  document.getElementById("erro-" + campo).textContent = mensagem;
-  document.getElementById(campo).classList.add("invalido");
-}
-function limparContacto() {
-  document.querySelectorAll("#form-contacto .erro").forEach(s => s.textContent = "");
-  document.querySelectorAll("#form-contacto .invalido").forEach(i => i.classList.remove("invalido"));
-}
 
-formContacto.addEventListener("submit", function (e) {
-  e.preventDefault();
-  limparContacto();
-  let valido = true;
+/* Só chega aqui com o formulário todo válido */
+formContacto.addEventListener("submit", async function (evento) {
+  evento.preventDefault();        // impede o browser de enviar o formulário e recarregar a página
+  erroEnvio.textContent = "";
+  botaoEnviar.disabled = true;    // evita que a mensagem seja enviada duas vezes
 
-  const nome = document.getElementById("nome").value.trim();
-  if (nome.length < 3) { erroContacto("nome", "Escreve o teu nome (mínimo 3 letras)."); valido = false; }
+  try {
+    // FormData junta todos os campos do formulário que têm atributo name
+    const resposta = await fetch(PASTA_PHP + "contacto.php", { method: "POST", body: new FormData(formContacto) });
+    const dados = await resposta.json();
 
-  const email = document.getElementById("email").value.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { erroContacto("email", "Escreve um e-mail válido."); valido = false; }
-
-  if (!document.getElementById("assunto").value) { erroContacto("assunto", "Escolhe o assunto."); valido = false; }
-
-  const mensagem = document.getElementById("mensagem").value.trim();
-  if (mensagem.length < 10) { erroContacto("mensagem", "A mensagem deve ter pelo menos 10 caracteres."); valido = false; }
-
-  if (!document.getElementById("consentimento").checked) {
-    document.getElementById("erro-consentimento").textContent = "Tens de aceitar o tratamento dos dados para enviar.";
-    valido = false;
+    if (resposta.ok) {
+      // correu bem: mostra a mensagem do servidor e limpa o formulário
+      document.getElementById("confirmacao-texto").textContent = dados.mensagem;
+      document.getElementById("confirmacao").hidden = false;
+      document.getElementById("confirmacao").scrollIntoView();
+      formContacto.reset();
+      document.getElementById("contador-msg").textContent = "0 / 500";
+    } else {
+      erroEnvio.textContent = dados.erro;          // o servidor recusou: mostra o motivo
+    }
+  } catch (erro) {
+    erroEnvio.textContent = "Não foi possível ligar ao servidor. Tenta outra vez.";
   }
 
-  if (!valido) return;
-
-  /* envio simulado (não há servidor) */
-  document.getElementById("confirmacao-texto").textContent =
-    `Obrigado, ${nome}! Recebemos a tua mensagem e vamos responder para ${email} em breve.`;
-  document.getElementById("confirmacao").hidden = false;
-  document.getElementById("confirmacao").scrollIntoView({ behavior: "smooth", block: "center" });
-  formContacto.reset();
+  botaoEnviar.disabled = false;
 });
 
-/* contador de caracteres da mensagem */
-const caixaMensagem = document.getElementById("mensagem");
+
+/* Contador de caracteres da mensagem (ex.: "120 / 500") */
 caixaMensagem.addEventListener("input", function () {
   document.getElementById("contador-msg").textContent = caixaMensagem.value.length + " / 500";
 });

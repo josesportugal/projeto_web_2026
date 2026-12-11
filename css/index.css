@@ -1,0 +1,22 @@
+/* PÁGINA INICIAL */
+
+/* Banner de entrada */
+.hero {
+  background: linear-gradient(135deg, var(--castanho-escuro), var(--castanho));   /* degradé entre dois castanhos */
+  color: var(--branco); padding: 3rem 0; text-align: center;
+}
+.hero h1 { color: var(--branco); margin-bottom: 0.8rem; }
+.hero p { font-size: 1.15rem; margin-bottom: 1.6rem; }
+
+/* Caixa de pesquisa rápida */
+.pesquisa-rapida {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  background: var(--branco); padding: 0.8rem; border-radius: 14px; box-shadow: var(--sombra);
+  max-width: 720px; margin: -2rem auto 0;        /* margem negativa: sobe 2rem e fica por cima do banner */
+}
+.pesquisa-rapida input, .pesquisa-rapida select { flex: 1; min-width: 180px; }   /* dividem o espaço; se não couberem passam para baixo */
+
+/* Computador: banner mais alto */
+@media (min-width: 800px) {
+  .hero { padding: 5rem 0; }
+}
