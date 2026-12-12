@@ -1,10 +1,10 @@
 /* SOBRE NÓS */
 
-.seccao h2 { border-left: 6px solid var(--castanho); padding-left: 0.8rem; }   /* risca ao lado dos títulos */
-.seccao.alt { padding: 2rem 1.5rem; border-radius: 14px; }                    /* secção "A nossa missão" */
+.seccao h2 { border-left: 6px solid var(--castanho); padding-left: 0.8rem; }
+.seccao.alt { padding: 2rem 1.5rem; border-radius: 14px; }
 .cartao-categoria h3 { color: var(--castanho); }
 
 /* Contactos */
 .info-contactos p { margin-bottom: 0.4rem; }
 .info-contactos h3 { margin-top: 1rem; }
-#contador-msg { color: var(--cinza); text-align: right; }                     /* contador de caracteres da mensagem */
+#contador-msg { color: var(--cinza); text-align: right; }

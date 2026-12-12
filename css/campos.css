@@ -1,4 +1,4 @@
-/* CAMPOS – só o que é diferente nesta página (o resto está no equora.css) */
+/* CAMPOS */
 
-.etiqueta { background: #e3efe5; color: #2d5039; }                /* etiquetas verdes */
-.detalhe-info h2 { border-color: var(--verde); }                  /* risca verde ao lado do nome */
+.etiqueta { background: #e3efe5; color: #2d5039; }
+.detalhe-info h2 { border-color: var(--verde); }

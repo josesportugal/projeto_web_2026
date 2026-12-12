@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="../css/equipamento.css">
 </head>
 <body>
-  <!-- O cabeçalho (logótipo e menu) está no cabecalho.html; o js/cabecalho.js coloca-o aqui -->
   <header class="cabecalho" id="cabecalho"></header>
 
   <main>
@@ -43,12 +42,11 @@
 
         <p class="contador" id="contador" aria-live="polite">A carregar…</p>
 
-        <!-- Os cartões são criados pelo js/lista.js com os dados que vêm de php/equipamento.php -->
         <div class="grelha" id="lista" data-tipo="equipamento" data-servico="material"></div>
         <p class="sem-resultados" id="sem-resultados" hidden>😕 Não encontrámos nada com esses filtros. Experimenta limpar os filtros.</p>
       </div>
 
-      <!-- VISTA 2: detalhe de um item (o lista.js escreve aqui o item do endereço, ex.: …#item-3) -->
+      <!-- VISTA 2: detalhe de um item -->
       <div id="vista-detalhe" class="seccao" hidden></div>
 
     </div>

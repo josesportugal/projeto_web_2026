@@ -1,39 +1,37 @@
 /* RESERVAS */
 
-/* Opções que aparecem quando se escolhe "Aluguer de cavalo" ou "Aluguer de material" */
 .extra-servico { margin: 0.2rem 0 0.6rem 1.7rem; }
 
-/* Resumo (coluna da direita) */
+/* Resumo */
 .resumo { background: var(--areia); border-radius: 14px; padding: 1.2rem; }
-.resumo dl { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 1rem; margin: 0.8rem 0; }   /* 2 colunas: nome do campo | valor */
+.resumo dl { display: grid; grid-template-columns: auto 1fr; gap: 0.3rem 1rem; margin: 0.8rem 0; }
 .resumo dt { color: var(--cinza); font-weight: bold; }
 .total { font-size: 1.3rem; font-weight: bold; color: var(--verde); }
 
-/* Calendário (os dias são criados pelo JavaScript) */
+/* Calendário */
 .calendario { background: var(--branco); border-radius: 14px; padding: 1rem; box-shadow: var(--sombra); }
-.cal-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }   /* ◀ mês ▶ */
-.cal-topo strong { text-transform: capitalize; }          /* primeira letra do mês em maiúscula */
+.cal-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
+.cal-topo strong { text-transform: capitalize; }
 .cal-topo button { background: var(--areia); border: none; border-radius: 8px; width: 2.2rem; height: 2.2rem; cursor: pointer; }
 .cal-topo button:disabled { opacity: 0.35; }
-.cal-grelha { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }   /* 7 colunas = 7 dias da semana */
+.cal-grelha { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
 .dia-semana { font-size: 0.8rem; font-weight: bold; color: var(--cinza); }
-.cal-vazio { visibility: hidden; }                        /* casas vazias antes do dia 1 */
+.cal-vazio { visibility: hidden; }
 
 .cal-dia { background: #eef6ef; border: 2px solid transparent; border-radius: 8px; padding: 0.5rem 0; cursor: pointer; font-size: 1rem; }
 .cal-dia:hover { border-color: var(--verde); }
 .cal-dia.selecionado { background: var(--castanho); color: var(--branco); }
 
-/* Cores do estado de cada dia (usadas também nos quadrados da legenda) */
 .livre { background: #eef6ef; }
 .poucos { background: #fdf3d9; }
 .lotado { background: #f8dcd9; }
 .indisponivel { background: #f1ede7; color: #b8aca0; }
-.cal-dia:disabled { border-color: transparent; cursor: not-allowed; }      /* dias em que não se pode clicar */
+.cal-dia:disabled { border-color: transparent; cursor: not-allowed; }
 
 .legenda-cal { display: flex; flex-wrap: wrap; gap: 0.8rem; font-size: 0.8rem; color: var(--cinza); margin-top: 0.6rem; }
 .legenda-cal i { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 3px; vertical-align: middle; margin-right: 0.25rem; }
 
-/* Horas (os botões são criados pelo JavaScript) */
+/* Horas */
 .horas { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .hora { padding: 0.5rem 1rem; border: 2px solid var(--verde); border-radius: 8px; background: var(--branco); color: var(--verde); font-weight: bold; cursor: pointer; }
 .hora.selecionada { background: var(--verde); color: var(--branco); }

@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="../css/reservas.css">
 </head>
 <body>
-  <!-- O cabeçalho (logótipo e menu) está no cabecalho.html; o js/cabecalho.js coloca-o aqui -->
   <header class="cabecalho" id="cabecalho"></header>
 
   <main>
@@ -56,13 +55,10 @@
               </select>
             </div>
             <label class="opcao"><input type="checkbox" id="servico-material" name="servico[]" value="material" data-nome="Aluguer de material"> Aluguer de material</label>
-            <!-- as caixas do material são criadas pelo js/reservas.js com os dados de php/equipamento.php -->
             <div class="extra-servico" id="extra-material" hidden></div>
             <span class="erro" id="erro-servico"></span>
           </fieldset>
 
-          <!-- Dia e hora escolhidos no calendário: o JavaScript escreve-os nestes campos escondidos,
-               para serem enviados ao servidor juntamente com o resto do formulário -->
           <input type="hidden" id="data" name="data">
           <input type="hidden" id="hora" name="hora">
 
