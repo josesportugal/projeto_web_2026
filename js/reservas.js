@@ -20,7 +20,7 @@ const selectCavalo = document.getElementById("cavalo");
 const erroEnvio = document.getElementById("erro-envio");
 
 
-/* ---------- Funções auxiliares ---------- */
+/*  Funções auxiliares  */
 
 function doisDigitos(numero) {
   return String(numero).padStart(2, "0");
@@ -48,7 +48,7 @@ function horasLivres(data) {
 }
 
 
-/* ---------- 1. Campos, cavalos e material ---------- */
+/*  1. Campos, cavalos e material  */
 
 async function carregarServicos() {
   let resposta = await fetch(PASTA_PHP + "campos.php");
@@ -73,7 +73,7 @@ async function carregarServicos() {
 }
 
 
-/* ---------- 2. Agenda do mês ---------- */
+/*  2. Agenda do mês  */
 
 async function carregarAgenda() {
   const mes = mesVisivel.getFullYear() + "-" + doisDigitos(mesVisivel.getMonth() + 1);
@@ -99,7 +99,7 @@ async function carregarAgenda() {
 }
 
 
-/* ---------- 3. Calendário ---------- */
+/*  3. Calendário  */
 
 function desenharCalendario() {
   document.getElementById("cal-titulo").textContent = MESES[mesVisivel.getMonth()] + " " + mesVisivel.getFullYear();
@@ -171,7 +171,7 @@ function limparEscolha() {
 }
 
 
-/* ---------- 4. Horas ---------- */
+/*  4. Horas  */
 
 function desenharHoras() {
   if (dataEscolhida === null) {
@@ -212,7 +212,7 @@ function escolherHora(hora) {
 }
 
 
-/* ---------- 5. Campos e cavalos já reservados à hora escolhida ---------- */
+/*  5. Campos e cavalos já reservados à hora escolhida  */
 
 function atualizarOcupados() {
   let ocupados = { campos: [], cavalos: [] };
@@ -240,7 +240,7 @@ function atualizarOcupados() {
 }
 
 
-/* ---------- 6. Serviços e resumo ---------- */
+/*  6. Serviços e resumo  */
 
 function atualizarExtras() {
   const livreMarcado = document.getElementById("servico-livre").checked;
@@ -302,7 +302,7 @@ form.addEventListener("change", function () {
 });
 
 
-/* ---------- 7. Validação e envio ---------- */
+/*  7. Validação e envio  */
 
 function validar() {
   let valido = true;
@@ -364,7 +364,7 @@ form.addEventListener("submit", async function (evento) {
 });
 
 
-/* ---------- 8. Ao abrir a página ---------- */
+/*  8. Ao abrir a página  */
 
 async function iniciar() {
   try {

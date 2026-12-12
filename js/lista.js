@@ -12,7 +12,7 @@ const selects = document.querySelectorAll("select[data-filtro]");
 let itens = [];
 
 
-/* ---------- 1. Carregar os dados do servidor ---------- */
+/*  1. Carregar os dados do servidor  */
 
 async function carregar() {
   try {
@@ -41,7 +41,7 @@ async function carregar() {
 }
 
 
-/* ---------- 2. Opções dos filtros, a partir dos dados ---------- */
+/*  2. Opções dos filtros, a partir dos dados  */
 
 function prepararFiltros() {
   for (const select of selects) {
@@ -67,7 +67,7 @@ function prepararFiltros() {
 }
 
 
-/* ---------- 3. Filtrar ---------- */
+/*  3. Filtrar  */
 
 function filtrar() {
   const texto = campoPesquisa.value.trim().toLowerCase();
@@ -125,7 +125,7 @@ document.getElementById("limpar").addEventListener("click", function () {
 });
 
 
-/* ---------- 4. Lista ou detalhe ---------- */
+/*  4. Lista ou detalhe  */
 
 function mostrarVista() {
   const id = Number(window.location.hash.replace("#item-", ""));

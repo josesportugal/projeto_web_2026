@@ -1,7 +1,7 @@
 /* PÁGINA INICIAL */
 
 
-/* ---------- Em destaque ---------- */
+/*  Em destaque  */
 
 const categorias = [
   { tipo: "campos",      nome: "Campo" },
@@ -34,7 +34,7 @@ async function carregarDestaques() {
 carregarDestaques();
 
 
-/* ---------- Pesquisa rápida ---------- */
+/*  Pesquisa rápida  */
 document.getElementById("pesquisa-rapida").addEventListener("submit", function (evento) {
   evento.preventDefault();
 
