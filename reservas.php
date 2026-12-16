@@ -1,3 +1,19 @@
+<?php
+require __DIR__ . '/bd/ligacao.php';
+
+// Campos, cavalos e material para escolher no formulário
+$sql = "SELECT * FROM campos ORDER BY id";
+$stmt = $bd->query($sql);
+$campos = $stmt->fetchAll();
+
+$sql = "SELECT * FROM cavalos ORDER BY id";
+$stmt = $bd->query($sql);
+$cavalos = $stmt->fetchAll();
+
+$sql = "SELECT * FROM equipamento ORDER BY id";
+$stmt = $bd->query($sql);
+$equipamento = $stmt->fetchAll();
+?>
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -5,12 +21,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Reservas – Equora, centro hípico">
   <title>Reservas · Equora</title>
-  <link rel="icon" href="../images/logo.png">
-  <link rel="stylesheet" href="../css/equora.css">
-  <link rel="stylesheet" href="../css/reservas.css">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/equora.css">
+  <link rel="stylesheet" href="css/reservas.css">
 </head>
 <body>
-  <header class="cabecalho" id="cabecalho"></header>
+<?php require __DIR__ . '/cabecalho.php'; ?>
 
   <main>
     <div class="container">
@@ -41,21 +57,31 @@
 
           <fieldset>
             <legend>Serviços</legend>
-            <label class="opcao"><input type="checkbox" id="servico-aula" name="servico[]" value="aula" data-nome="Aula acompanhada"> <span>Aula acompanhada (<span id="preco-aula"></span> €)</span></label>
+            <label class="opcao"><input type="checkbox" id="servico-aula" name="servico[]" value="aula" data-nome="Aula acompanhada" data-preco="<?= PRECO_AULA ?>"> <span>Aula acompanhada (<span id="preco-aula"><?= PRECO_AULA ?></span> €)</span></label>
             <label class="opcao"><input type="checkbox" id="servico-livre" name="servico[]" value="livre" data-nome="Utilização livre do espaço"> Utilização livre do espaço</label>
             <div class="extra-servico" id="extra-livre" hidden>
               <select id="campo" name="campo" aria-label="Escolher campo">
                 <option value="" data-preco="0" data-nome="campo por escolher">Escolhe o campo…</option>
+                <?php foreach ($campos as $campo): ?>
+                <option value="<?= $campo['id'] ?>" data-preco="<?= $campo['preco_hora'] ?>" data-nome="<?= $campo['nome'] ?>"><?= $campo['nome'] ?> · <?= $campo['preco_hora'] ?> €/hora</option>
+                <?php endforeach ?>
               </select>
             </div>
             <label class="opcao"><input type="checkbox" id="servico-cavalo" name="servico[]" value="cavalo" data-nome="Aluguer de cavalo"> Aluguer de cavalo</label>
             <div class="extra-servico" id="extra-cavalo" hidden>
               <select id="cavalo" name="cavalo" aria-label="Escolher cavalo">
                 <option value="" data-preco="0" data-nome="cavalo por escolher">Escolhe o cavalo…</option>
+                <?php foreach ($cavalos as $cavalo): ?>
+                <option value="<?= $cavalo['id'] ?>" data-preco="<?= $cavalo['preco_hora'] ?>" data-nome="<?= $cavalo['nome'] ?>"><?= $cavalo['nome'] ?> – <?= $cavalo['raca'] ?>, <?= $cavalo['nivel'] ?> · <?= $cavalo['preco_hora'] ?> €/hora</option>
+                <?php endforeach ?>
               </select>
             </div>
             <label class="opcao"><input type="checkbox" id="servico-material" name="servico[]" value="material" data-nome="Aluguer de material"> Aluguer de material</label>
-            <div class="extra-servico" id="extra-material" hidden></div>
+            <div class="extra-servico" id="extra-material" hidden>
+              <?php foreach ($equipamento as $item): ?>
+              <label class="opcao"><input type="checkbox" id="material-<?= $item['id'] ?>" name="material[]" value="<?= $item['id'] ?>" data-preco="<?= $item['preco_dia'] ?>" data-nome="<?= $item['nome'] ?>"> <?= $item['nome'] ?> (<?= $item['preco_dia'] ?> €/dia)</label>
+              <?php endforeach ?>
+            </div>
             <span class="erro" id="erro-servico"></span>
           </fieldset>
 
@@ -113,24 +139,23 @@
       </div>
       <div>
         <h3>Páginas</h3>
-        <a href="index.html">Início</a>
-        <a href="sobre.html">Sobre nós</a>
-        <a href="sobre.html#contactos">Contactos</a>
+        <a href="index.php">Início</a>
+        <a href="sobre.php">Sobre nós</a>
+        <a href="sobre.php#contactos">Contactos</a>
       </div>
       <div>
         <h3>Reservar</h3>
-        <a href="campos.html">Campos</a>
-        <a href="cavalos.html">Cavalos</a>
-        <a href="equipamento.html">Equipamento</a>
-        <a href="reservas.html">Fazer reserva</a>
+        <a href="campos.php">Campos</a>
+        <a href="cavalos.php">Cavalos</a>
+        <a href="equipamento.php">Equipamento</a>
+        <a href="reservas.php">Fazer reserva</a>
       </div>
       <p class="direitos">© <span id="ano">2026</span> Equora · Projeto académico de Desenvolvimento para a Web</p>
     </div>
   </footer>
   <button class="voltar-topo" id="voltar-topo" aria-label="Voltar ao topo">↑</button>
 
-  <script src="../js/cabecalho.js"></script>
-  <script src="../js/comum.js"></script>
-  <script src="../js/reservas.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/reservas.js"></script>
 </body>
 </html>

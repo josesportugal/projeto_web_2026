@@ -1,7 +1,7 @@
 <?php
 /* RESERVAR */
 
-require "ligacao.php";
+require "funcoes.php";
 
 
 /*  1. Dados recebidos  */

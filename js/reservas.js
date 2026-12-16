@@ -48,32 +48,10 @@ function horasLivres(data) {
 }
 
 
-/*  1. Campos, cavalos e material  */
-
-async function carregarServicos() {
-  let resposta = await fetch(PASTA_PHP + "campos.php");
-  const campos = await resposta.json();
-  for (const campo of campos) {
-    selectCampo.innerHTML += `<option value="${campo.id}" data-preco="${campo.preco}" data-nome="${campo.nome}">${campo.nome} · ${campo.preco} €/hora</option>`;
-  }
-
-  resposta = await fetch(PASTA_PHP + "cavalos.php");
-  const cavalos = await resposta.json();
-  for (const cavalo of cavalos) {
-    selectCavalo.innerHTML += `<option value="${cavalo.id}" data-preco="${cavalo.preco}" data-nome="${cavalo.nome}">${cavalo.nome} – ${cavalo.etiquetas.join(", ")} · ${cavalo.preco} €/hora</option>`;
-  }
-
-  resposta = await fetch(PASTA_PHP + "equipamento.php");
-  const equipamento = await resposta.json();
-  let html = "";
-  for (const item of equipamento) {
-    html += `<label class="opcao"><input type="checkbox" id="material-${item.id}" name="material[]" value="${item.id}" data-preco="${item.preco}" data-nome="${item.nome}"> ${item.nome} (${item.preco} €/dia)</label>`;
-  }
-  document.getElementById("extra-material").innerHTML = html;
-}
+/*  Os campos, cavalos e material (e o preço da aula) já vêm no HTML, feitos pelo PHP em reservas.php.  */
 
 
-/*  2. Agenda do mês  */
+/*  1. Agenda do mês (muda quando se troca de mês no calendário)  */
 
 async function carregarAgenda() {
   const mes = mesVisivel.getFullYear() + "-" + doisDigitos(mesVisivel.getMonth() + 1);
@@ -84,9 +62,6 @@ async function carregarAgenda() {
     document.getElementById("erro-data").textContent = "Não foi possível ver a disponibilidade. Tenta outra vez.";
     return;
   }
-
-  document.getElementById("preco-aula").textContent = agenda.precoAula;
-  document.getElementById("servico-aula").dataset.preco = agenda.precoAula;
 
   if (dataEscolhida !== null && horaEscolhida !== null && ocupacaoDe(dataEscolhida, horaEscolhida).cheia) {
     horaEscolhida = null;
@@ -99,7 +74,7 @@ async function carregarAgenda() {
 }
 
 
-/*  3. Calendário  */
+/*  2. Calendário  */
 
 function desenharCalendario() {
   document.getElementById("cal-titulo").textContent = MESES[mesVisivel.getMonth()] + " " + mesVisivel.getFullYear();
@@ -171,7 +146,7 @@ function limparEscolha() {
 }
 
 
-/*  4. Horas  */
+/*  3. Horas  */
 
 function desenharHoras() {
   if (dataEscolhida === null) {
@@ -212,7 +187,7 @@ function escolherHora(hora) {
 }
 
 
-/*  5. Campos e cavalos já reservados à hora escolhida  */
+/*  4. Campos e cavalos já reservados à hora escolhida  */
 
 function atualizarOcupados() {
   let ocupados = { campos: [], cavalos: [] };
@@ -240,7 +215,7 @@ function atualizarOcupados() {
 }
 
 
-/*  6. Serviços e resumo  */
+/*  5. Serviços e resumo  */
 
 function atualizarExtras() {
   const livreMarcado = document.getElementById("servico-livre").checked;
@@ -302,7 +277,7 @@ form.addEventListener("change", function () {
 });
 
 
-/*  7. Validação e envio  */
+/*  6. Validação e envio  */
 
 function validar() {
   let valido = true;
@@ -364,16 +339,10 @@ form.addEventListener("submit", async function (evento) {
 });
 
 
-/*  8. Ao abrir a página  */
+/*  7. Ao abrir a página  */
 
-async function iniciar() {
-  try {
-    await carregarServicos();
-  } catch (erro) {
-    erroEnvio.textContent = "Não foi possível ligar ao servidor. Tenta mais tarde.";
-    return;
-  }
-
+function iniciar() {
+  // Se vier de "Reservar" (ex.: reservas.php?servico=cavalo&item=3), deixa já esse serviço escolhido
   const parametros = new URLSearchParams(window.location.search);
   const servico = parametros.get("servico");
   const item = parametros.get("item");
@@ -387,7 +356,7 @@ async function iniciar() {
   }
 
   atualizarExtras();
-  await carregarAgenda();
+  carregarAgenda();
 }
 
 iniciar();

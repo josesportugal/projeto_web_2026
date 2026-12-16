@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Sobre nós e contactos – Equora, centro hípico">
   <title>Sobre nós e contactos · Equora</title>
-  <link rel="icon" href="../images/logo.png">
-  <link rel="stylesheet" href="../css/equora.css">
-  <link rel="stylesheet" href="../css/sobre.css">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/equora.css">
+  <link rel="stylesheet" href="css/sobre.css">
 </head>
 <body>
-  <header class="cabecalho" id="cabecalho"></header>
+<?php require __DIR__ . '/cabecalho.php'; ?>
 
   <main>
     <div class="container">
@@ -51,7 +51,7 @@
         <div class="mensagem-ok" id="confirmacao" role="status" hidden>
           <h3>✅ Mensagem enviada!</h3>
           <p id="confirmacao-texto"></p>
-          <p><a class="btn btn-pequeno" href="index.html">Voltar à página principal</a></p>
+          <p><a class="btn btn-pequeno" href="index.php">Voltar à página principal</a></p>
         </div>
 
         <div class="grelha-2">
@@ -110,24 +110,23 @@
       </div>
       <div>
         <h3>Páginas</h3>
-        <a href="index.html">Início</a>
-        <a href="sobre.html">Sobre nós</a>
-        <a href="sobre.html#contactos">Contactos</a>
+        <a href="index.php">Início</a>
+        <a href="sobre.php">Sobre nós</a>
+        <a href="sobre.php#contactos">Contactos</a>
       </div>
       <div>
         <h3>Reservar</h3>
-        <a href="campos.html">Campos</a>
-        <a href="cavalos.html">Cavalos</a>
-        <a href="equipamento.html">Equipamento</a>
-        <a href="reservas.html">Fazer reserva</a>
+        <a href="campos.php">Campos</a>
+        <a href="cavalos.php">Cavalos</a>
+        <a href="equipamento.php">Equipamento</a>
+        <a href="reservas.php">Fazer reserva</a>
       </div>
       <p class="direitos">© <span id="ano">2026</span> Equora · Projeto académico de Desenvolvimento para a Web</p>
     </div>
   </footer>
   <button class="voltar-topo" id="voltar-topo" aria-label="Voltar ao topo">↑</button>
 
-  <script src="../js/cabecalho.js"></script>
-  <script src="../js/comum.js"></script>
-  <script src="../js/contactos.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/contactos.js"></script>
 </body>
 </html>

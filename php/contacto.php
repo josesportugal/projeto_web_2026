@@ -1,7 +1,7 @@
 <?php
 /* CONTACTO */
 
-require "ligacao.php";
+require "funcoes.php";
 
 $nome          = trim($_POST["nome"] ?? "");
 $email         = trim($_POST["email"] ?? "");

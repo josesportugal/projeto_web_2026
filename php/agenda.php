@@ -1,7 +1,7 @@
 <?php
 /* AGENDA */
 
-require "ligacao.php";
+require "funcoes.php";
 
 $mes = $_GET["mes"] ?? "";
 if (!preg_match('/^[0-9]{4}-[0-9]{2}$/', $mes)) {
