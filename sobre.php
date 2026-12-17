@@ -27,7 +27,7 @@
 
       <section class="seccao alt">
         <h2>A nossa missão</h2>
-        <div class="grelha">
+        <div class="grelha grelha-3">
           <div class="cartao cartao-categoria"><span class="icone">🤝</span><h3>Aproximar</h3><p>Facilitar a relação entre o centro hípico e os seus clientes.</p></div>
           <div class="cartao cartao-categoria"><span class="icone">🛡️</span><h3>Segurança</h3><p>Equipamento certificado e cavalos adequados a cada nível.</p></div>
           <div class="cartao cartao-categoria"><span class="icone">🌱</span><h3>Bem-estar</h3><p>Respeito pelos animais e pela natureza.</p></div>
@@ -40,7 +40,7 @@
           <div class="cartao cartao-categoria"><span class="icone">👨‍💻</span><h3>Miguel Dias</h3><p>Fundador do projeto Equora</p></div>
           <div class="cartao cartao-categoria"><span class="icone">👨‍💻</span><h3>José Portugal</h3><p>Fundador do projeto Equora</p></div>
           <div class="cartao cartao-categoria"><span class="icone">🎓</span><h3>Instrutores</h3><p>Equipa certificada para todos os níveis.</p></div>
-          <div class="cartao cartao-categoria"><span class="icone">🙋‍♂️</span><h3>Tratador Gonçalo</h3><p>Cuidam dos cavalos todos os dias.</p></div>
+          <div class="cartao cartao-categoria"><span class="icone">🙋‍♂️</span><h3>Tratador Gonçalo</h3><p>Cuida dos cavalos todos os dias.</p></div>
         </div>
       </section>
 

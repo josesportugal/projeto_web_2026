@@ -4,7 +4,15 @@
 .seccao.alt { padding: 2rem 1.5rem; border-radius: 14px; }
 .cartao-categoria h3 { color: var(--castanho); }
 
+/* Missão (3 cartões) */
+.grelha-3 { grid-template-columns: 1fr; }
+
 /* Contactos */
 .info-contactos p { margin-bottom: 0.4rem; }
 .info-contactos h3 { margin-top: 1rem; }
 #contador-msg { color: var(--cinza); text-align: right; }
+
+/* Computador */
+@media (min-width: 800px) {
+  .grelha-3 { grid-template-columns: repeat(3, 1fr); }
+}
