@@ -6,6 +6,7 @@
 PRAGMA foreign_keys = ON;  
 
 
+DROP TABLE IF EXISTS administradores;
 DROP TABLE IF EXISTS reserva_equipamento;
 DROP TABLE IF EXISTS reservas;
 DROP TABLE IF EXISTS mensagens;
@@ -83,6 +84,7 @@ CREATE TABLE reservas (
   campo_id    INTEGER REFERENCES campos(id),
   cavalo_id   INTEGER REFERENCES cavalos(id),
   total       REAL NOT NULL,                
+  estado      TEXT NOT NULL DEFAULT 'Pendente' CHECK (estado IN ('Pendente', 'Confirmada', 'Paga')),
   criada_em   TEXT NOT NULL DEFAULT (datetime('now')),
 
   UNIQUE (data, hora, campo_id),
@@ -105,7 +107,18 @@ CREATE TABLE mensagens (
   email      TEXT NOT NULL,
   assunto    TEXT NOT NULL CHECK (assunto IN ('Pedido de informação', 'Pedido de dados pessoais', 'Sugestão', 'Outro assunto')),
   mensagem   TEXT NOT NULL CHECK (length(mensagem) BETWEEN 10 AND 500),
-  enviada_em TEXT NOT NULL DEFAULT (datetime('now'))
+  enviada_em TEXT NOT NULL DEFAULT (datetime('now')),
+  resposta      TEXT,
+  respondida_em TEXT
+);
+
+
+-- 8. ADMINISTRADORES
+CREATE TABLE administradores (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  nome          TEXT NOT NULL,
+  utilizador    TEXT NOT NULL UNIQUE,
+  palavra_passe TEXT NOT NULL
 );
 
 
@@ -139,6 +152,9 @@ INSERT INTO equipamento (nome, categoria, tamanhos, preco_dia, stock, descricao,
 ('Luvas de Equitação',    'Acessórios', 'S, M, L',         2,  25, 'Luvas com palma aderente para melhor controlo das rédeas.', 'luvas_equitação.jpeg'),
 ('Colete de Proteção',    'Acessórios', 'S, M, L, XL',     6,  10, 'Colete de proteção corporal recomendado para saltos e trilhos.', 'colete_proteção.jpeg'),
 ('Chicote e Esporas',     'Acessórios', 'Tamanho único',   2,  10, 'Conjunto de auxiliares para cavaleiros de nível intermédio e avançado.', 'chicote_esporas.jpeg');
+
+INSERT INTO administradores (nome, utilizador, palavra_passe) VALUES
+('Administrador', 'admin', '$2y$10$L1SMyWZX5FqEhQt4qgSAJef/EimBxGMQCpCG8YyUKVbbNS1SBFDrC');
 
 
 UPDATE campos      SET destaque = 1 WHERE nome = 'Picadeiro Coberto';

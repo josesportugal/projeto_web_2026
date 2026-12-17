@@ -76,3 +76,18 @@ WHERE cl.email = 'ana.ferreira@exemplo.pt';
 SELECT enviada_em, nome, email, assunto, mensagem
 FROM mensagens
 ORDER BY enviada_em DESC;
+
+
+-- 11. Mensagens por responder
+SELECT enviada_em, nome, email, assunto
+FROM mensagens
+WHERE resposta IS NULL
+ORDER BY enviada_em;
+
+
+-- 12. Reservas pendentes (por confirmar)
+SELECT r.id, r.data, r.hora, cl.nome AS cliente, cl.telefone
+FROM reservas r
+JOIN clientes cl ON cl.id = r.cliente_id
+WHERE r.estado = 'Pendente'
+ORDER BY r.data, r.hora;

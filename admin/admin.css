@@ -1,0 +1,57 @@
+/* ADMINISTRAÇÃO */
+
+
+/* 1. Menu */
+.menu-admin { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.2rem; }
+.menu-admin a {
+  padding: 0.4rem 0.7rem; border-radius: 8px;
+  text-decoration: none; color: var(--texto); font-weight: bold;
+}
+.menu-admin a:hover { background: var(--areia); }
+.contagem { background: var(--erro); color: var(--branco); border-radius: 999px; padding: 0 0.5rem; font-size: 0.8rem; }
+
+
+/* 2. Entrar */
+.caixa-login { max-width: 420px; margin: 3rem auto; }
+.caixa-login h1 { margin-bottom: 0.3rem; }
+input[type="password"], input[type="date"] {
+  font-size: 1rem; padding: 0.6rem 0.8rem; width: 100%;
+  border: 2px solid #d9cbb9; border-radius: 10px; background: var(--branco);
+}
+
+
+/* 3. Secções */
+.seccao-admin { padding: 1.5rem 0; scroll-margin-top: 90px; }
+.seccao-admin h2 { border-left: 6px solid var(--castanho); padding-left: 0.8rem; }
+
+
+/* 4. Tabela de reservas */
+.tabela-scroll { overflow-x: auto; background: var(--branco); border-radius: 14px; box-shadow: var(--sombra); }
+.tabela-admin { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.tabela-admin th, .tabela-admin td { padding: 0.6rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--areia); }
+.tabela-admin th { background: var(--castanho-escuro); color: var(--branco); white-space: nowrap; }
+.tabela-admin small { display: block; color: var(--cinza); }
+.passada { opacity: 0.55; }
+
+select.estado { width: auto; padding: 0.3rem 0.5rem; font-size: 0.9rem; font-weight: bold; }
+.pendente { background: #fdf3d9; }
+.confirmada { background: #e3efe5; }
+.paga { background: #dfe9f6; }
+
+.btn-perigo { background: var(--erro); }
+.btn-perigo:hover { background: #8c1d17; }
+
+
+/* 5. Mensagens */
+.lista-mensagens { display: grid; gap: 1rem; }
+.mensagem-admin {
+  background: var(--branco); border-radius: 14px; box-shadow: var(--sombra);
+  padding: 1rem 1.2rem; border-left: 6px solid var(--erro);
+}
+.mensagem-admin.respondida { border-left-color: var(--verde); }
+.mensagem-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.mensagem-topo small { color: var(--cinza); }
+.texto-mensagem { white-space: pre-line; margin: 0.6rem 0; }
+.resposta { background: var(--areia); border-radius: 10px; padding: 0.8rem 1rem; }
+.form-resposta { display: flex; flex-direction: column; gap: 0.4rem; align-items: flex-start; }
+.form-resposta textarea { height: 100px; }

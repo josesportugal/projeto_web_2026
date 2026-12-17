@@ -141,6 +141,7 @@ if (isset($_GET['id'])) {
         <a href="index.php">Início</a>
         <a href="sobre.php">Sobre nós</a>
         <a href="sobre.php#contactos">Contactos</a>
+        <a href="admin/login.php">Área reservada</a>
       </div>
       <div>
         <h3>Reservar</h3>
